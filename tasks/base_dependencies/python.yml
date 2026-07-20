@@ -42,7 +42,7 @@
         src: "{{ paperless_ngx_python_release_url }}"
         remote_src: true
         dest: "{{ _python_archive_dir.path }}"
-        extra_opts: [--strip-components=1]
+        extra_opts: [--strip-components=1,--no-same-owner,--no-same-permissions]
       register: _download_and_unarchive_python
       until:
         - "not 'urlopen error' in _download_and_unarchive_python.msg | default('')"
